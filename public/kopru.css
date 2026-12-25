@@ -1,0 +1,8 @@
+/* account button and dialog of the standalone edition */
+.kp-hesap{position:fixed;z-index:31;left:calc((var(--rail) - 72px)/2);bottom:18px;width:72px;min-height:44px;padding:8px 4px;border:1px solid #8a6bc0;border-radius:8px;background:transparent;color:#fff;font:500 13px/1.1 var(--ui);cursor:pointer}
+.kp-hesap.in{left:calc((var(--rail) - 44px)/2);width:44px;padding:0;border-radius:50%;background:#4b2c86;font-weight:700;font-size:16px}
+.kp-hesap:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(hover:hover){.kp-hesap:hover{background:#4b2c86}}
+@media(max-width:899px){.kp-hesap,.kp-hesap.in{left:auto;bottom:auto;right:12px;top:calc(8px + env(safe-area-inset-top));background:#2f1a5c}.kp-hesap{width:auto;padding:8px 12px;position:absolute}}
+body.reading .kp-hesap{display:none}
+.kp-kutu{width:min(420px,calc(100vw - 32px));padding:24px}.kp-google{min-height:44px;margin:18px 0}.kp-kutu:has([data-cik]:not([hidden])) .kp-google{display:none}.kp-son{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}

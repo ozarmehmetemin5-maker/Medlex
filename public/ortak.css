@@ -1,0 +1,77 @@
+/* MEDLEX shared library. Books stand on glass: every shelf is a long slide. */
+.ot{--bw:172px;--gap:30px;--top:16px;--ledge:15px;--stand:calc(var(--top) + var(--bw)*4/3)}
+.ot-head{margin-right:auto}
+.ot-admin{display:flex;align-items:center;gap:4px}.ot-admin[hidden]{display:none}
+.ot .lb-hero{margin-bottom:26px}
+.ot-about{max-width:46ch;color:#e9e0f7;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ot button.lb-cur:hover .cover{transform:translateY(-6px)}
+.ot-tabs{margin-bottom:6px}
+.ot-note{margin:14px 0 0;color:var(--ink2)}
+.ot-body{padding-bottom:40px}
+.ot-shelf{margin-top:34px}
+.ot-shelf header{display:flex;align-items:baseline;gap:14px;min-height:46px}
+.ot-shelf header :is(p,.btn){flex:none;white-space:nowrap}.ot-admin .btn{white-space:nowrap}
+.ot-shelf header .btn{margin-left:auto}
+
+/* the ledge: a sheet of glass seen from its edge, lit from above, with its shadow */
+.ot-rail,.ot-grid{--g:linear-gradient(to bottom,transparent var(--stand),light-dark(#fff,#8f78bb) var(--stand),light-dark(#fff,#8f78bb) calc(var(--stand) + 1.5px),light-dark(#d9caee,#5b4585) calc(var(--stand) + 1.5px),light-dark(#efe7f9,#3f2d63) calc(var(--stand) + var(--ledge) - 3px),light-dark(#a78fd0,#2a1a4a) calc(var(--stand) + var(--ledge) - 2px),light-dark(#a78fd0,#2a1a4a) calc(var(--stand) + var(--ledge)),light-dark(#e6dff0,#0c0716) calc(var(--stand) + var(--ledge)),var(--bg) calc(var(--stand) + var(--ledge) + 13px));}
+.ot-rail{background:var(--g) no-repeat}
+/* in a grid every book draws the glass to its right; the list clips it, so each line of books gets one unbroken shelf */
+.ot-grid{isolation:isolate;overflow:clip}.ot-grid .ot-bk{position:relative}.ot-grid .ot-bk:not(:has(>.skel))::before{content:"";position:absolute;z-index:-1;left:-18px;top:0;width:100vw;height:calc(var(--stand) + var(--ledge) + 13px);background:var(--g);pointer-events:none}
+.ot-row,.ot-grid{display:grid;gap:30px var(--gap);list-style:none;margin:0;padding:0 18px}
+.ot-row{grid-auto-flow:column;grid-auto-columns:var(--bw);justify-content:start;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:18px}
+.ot-grid{grid-template-columns:repeat(auto-fill,var(--bw))}
+.ot-bk{padding-top:var(--top);scroll-snap-align:start;min-width:0}
+.ot-bk>.cover.skel{box-shadow:none}
+.ot-open{position:relative;display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left}
+.ot-open .cover{border-radius:3px 5px 1px 1px;transform-origin:50% 100%;box-shadow:0 0 0 1px light-dark(rgba(47,26,92,.12),rgba(255,255,255,.08)),9px 0 14px -9px var(--shadow)}
+.ot-open:hover>.coverBox .cover{transform:translateY(-7px);box-shadow:0 0 0 1px light-dark(rgba(47,26,92,.12),rgba(255,255,255,.08)),0 16px 16px -12px var(--shadow)}
+.ot-open:focus-visible{outline:0}.ot-open:focus-visible .cover{outline:3px solid var(--eosin);outline-offset:3px}
+.ot-mine{position:absolute;z-index:2;right:10px;top:-3px;display:grid;place-items:end center;width:28px;height:36px;padding-bottom:9px;background:#bf2f66;color:#fff;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.ot-meta{padding:calc(var(--ledge) + 11px) 0 6px;font-size:14px;line-height:1.35;color:var(--ink2)}
+.ot-meta h3{font:600 15px/1.3 var(--ui);color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ot-meta .by{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ot-bk:has(.lb-cover.gen) .ot-meta :is(h3,.by){display:none}
+.ot-meta .bar{height:3px;margin-top:7px}
+
+/* one book */
+.ot-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.ot-acts .btn.on{border-color:var(--eosin-fill);background:var(--eosin-wash)}
+.ot-text{font:400 18px/1.6 var(--read);max-width:62ch;white-space:pre-line}
+.ot-draft{margin-left:8px;padding:3px 8px;border-radius:4px;background:var(--eosin-wash);color:var(--eosin);font-weight:600;font-size:14px}
+.ot-lic{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;margin:0 0 10px}.ot-lic dt{color:var(--ink2)}.ot-lic dd{margin:0;overflow-wrap:anywhere}.ot-lic a{display:inline-block;padding:11px 0;margin:-11px 0}.ot-lic{row-gap:14px}
+.lb-main .ot-desk{margin-top:40px;padding-top:26px;border-top:1px solid var(--rule)}.ot-desk .lb-acts{margin-top:14px}.ot-say{min-height:24px;margin-top:10px;color:var(--ink2)}.ot-say.msg{color:var(--bad)}
+
+/* the desk */
+.ot-add,.ot-store,.ot-shelves{display:grid;gap:16px}
+.ot-pick{position:relative;display:grid;justify-items:center;gap:6px;padding:30px 20px;border:1.5px solid var(--rule2);border-radius:8px;background:var(--sink);color:var(--hema);text-align:center;cursor:pointer}.ot-pick:hover{border-color:var(--hema);background:var(--hema-wash)}.ot-pick small{color:var(--ink2);font-size:14px}.ot-pick:has(:focus-visible){outline:3px solid var(--eosin);outline-offset:3px}.ot-pick.busy{justify-items:stretch;gap:14px;cursor:default}
+.ot-add .lb-choices{max-height:300px;overflow:auto}.ot-add .lb-choices small{max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ot-shelves ul{list-style:none;margin:0;padding:0}.ot-shelves li{display:flex;align-items:center;gap:4px;min-height:52px;border-bottom:1px solid var(--rule)}.ot-shelves li span{flex:1;font-weight:500;overflow-wrap:anywhere}.ot-shelves li small{margin-right:8px}.ot-shelves .ib:disabled{opacity:.3}
+.ot-form{display:grid;gap:20px}
+.ot-cols{display:grid;grid-template-columns:190px minmax(0,1fr);gap:30px}.ot-art{display:grid;align-content:start;gap:10px}.ot-art .btn{position:relative;padding-inline:8px;font-size:15px}
+.ot-fields{display:grid;gap:14px}
+.ot-form fieldset{display:grid;gap:14px;margin:0;padding:20px 0 0;border:0;border-top:1px solid var(--rule);min-width:0}.ot-form legend{float:left;width:100%;padding:0;font:600 18px/1.3 var(--ui)}.ot-form legend+*{clear:both}
+.ot-chips{display:flex;flex-wrap:wrap;gap:8px}.ot-new{display:flex;gap:8px;max-width:420px}
+.ot-check{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:9px 0;cursor:pointer}.ot-check input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--hema-fill)}
+.ot-form [hidden]{display:none!important}
+.ot input.vh,.ot-add input.vh,.ot-form input.vh{position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;border:0;opacity:0;cursor:pointer;font-size:0}
+.ot-foot{position:sticky;bottom:0;z-index:2;margin:0 calc(clamp(20px,4vw,32px)*-1) calc(clamp(20px,4vw,32px)*-1);padding:14px clamp(20px,4vw,32px);border-top:1px solid var(--rule);background:var(--raise)}
+.ot-send{display:grid;gap:10px}.bar.run i{width:38%;animation:ot-run 1.4s ease-in-out infinite}@keyframes ot-run{from{transform:translateX(-100%)}to{transform:translateX(270%)}}
+@media(prefers-reduced-motion:reduce){.bar.run i{animation:none;width:100%}}
+
+@media(max-width:899px){.ot .lb-top{flex-wrap:wrap}.ot .lb-find{order:3;width:100%}}
+@media(max-width:719px){
+ .ot-shelf header{gap:10px}.ot-shelf header .btn{padding-inline:4px;margin-right:0}
+ .ot{--bw:calc((100vw - 32px - 36px - 18px)/2);--gap:18px}
+ .ot-row{--bw:148px;grid-auto-columns:148px}.ot-rail{--bw:148px;--stand:calc(var(--top) + var(--bw)*4/3);margin-inline:calc(var(--gut)*-1)}
+ .ot-admin .btn span{display:none}.ot-admin .btn{padding-inline:12px}
+ .ot-about{display:none}
+ .ot-shelf{margin-top:26px}
+ .ot-cols{grid-template-columns:1fr}.ot-art{grid-template-columns:96px 1fr;align-items:center}
+ .ot-foot .btn{flex:1}.ot-foot [data-stop]{flex:none}
+}
+
+/* a large book on its way */
+.ot-up{display:grid;gap:12px;margin:0 0 24px;padding:20px 22px;border-radius:10px;background:var(--raise);box-shadow:0 0 0 1px var(--rule),0 14px 34px -18px var(--shadow)}.ot-up[hidden]{display:none}
+.ot-uptop{display:flex;justify-content:space-between;gap:16px;font-size:18px}.ot-uptop b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ot-uptop span{font-weight:600;color:var(--hema)}
+.ot-up .lb-acts{margin-top:2px}
+.ot-risk{display:flex;gap:10px;padding:12px 14px;border-radius:6px;background:var(--eosin-wash);color:var(--ink)}.ot-risk .icon,.ot-risk svg{flex:none;margin-top:2px;color:var(--eosin)}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>MedLex Akademi</title>
+<meta name="description" content="MEDLEX is a smart medical library with a Turkish interface. A reader adds PDF or EPUB textbooks, keeps them on shelves and in collections, reads English pages beside their Turkish translation, taps marked medical terms for meanings, asks questions answered from the book's pages, and reviews saved words. Violet and pink histology drawings, book covers, a bilingual page view; a digital library, e-reader and medical dictionary.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preload" href="fonts/fira-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="design.css">
+<link rel="stylesheet" href="vendor/textlayer.css">
+<link rel="stylesheet" href="library.css">
+<link rel="stylesheet" href="ortak.css">
+<link rel="stylesheet" href="reader.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="kopru.css">
+</head>
+<body>
+<nav class="rail" aria-label="Ana menü">
+  <a class="brand" href="#kitaplik" aria-label="MEDLEX kitaplık"><span data-logo></span>MEDLEX</a>
+  <a class="go" href="#kitaplik" data-view="kitaplik"><i data-icon="library"></i>Kitaplığım</a>
+  <a class="go" href="#ortak" data-view="ortak" aria-label="Ortak Kütüphane"><i data-icon="shared"></i>Ortak</a>
+  <a class="go" href="#okumalar" data-view="okumalar"><i data-icon="slide"></i>Okumalar</a>
+  <a class="go" href="#sozluk" data-view="sozluk"><i data-icon="dictionary"></i>Sözlük</a>
+  <a class="go" href="#tekrar" data-view="tekrar"><i data-icon="review"></i>Tekrar<b class="badge" id="due" hidden></b></a>
+</nav>
+<main class="main">
+  <section class="view" id="v-kitaplik"></section>
+  <section class="view" id="v-ortak" hidden></section>
+  <section class="view" id="v-okuma" hidden></section>
+  <section class="view" id="v-okumalar" hidden></section>
+  <section class="view" id="v-sozluk" hidden></section>
+  <section class="view" id="v-tekrar" hidden></section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="kopru.js"></script>
+<script src="icons.js"></script>
+<script src="tissue.js"></script>
+<script src="lexicon-a.js"></script>
+<script src="lexicon-b.js"></script>
+<script src="lexicon-c.js"></script>
+<script src="srs.js"></script>
+<script src="roots.js"></script>
+<script src="units.js"></script>
+<script src="ingest.js"></script>
+<script src="store.js"></script>
+<script src="shell.js"></script>
+<script src="terms.js"></script>
+<script src="books.js"></script>
+<script src="ai.js"></script>
+<script src="words.js"></script>
+<script src="demo/demo.js"></script>
+<script src="demo/shared.js"></script>
+<script src="parts.js"></script>
+<script src="catalog.js"></script>
+<script src="library.js"></script>
+<script src="ortak.js"></script>
+<script src="reader-text.js"></script>
+<script src="reader-panel.js"></script>
+<script src="reader.js"></script>
+<script src="okumalar.js"></script>
+<script src="sozluk.js"></script>
+<script src="tekrar.js"></script>
+<script src="start.js"></script>
+</body>
+</html>
